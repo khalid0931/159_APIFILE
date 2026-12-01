@@ -19,7 +19,7 @@ module.exports = (sequelize, DataTypes) => {
         },
         gambar: {
             type: DataTypes.STRING,
-            allowNull: false
+            allowNull: true
         },
         penulis_id: {
             type: DataTypes.INTEGER,
@@ -35,7 +35,7 @@ module.exports = (sequelize, DataTypes) => {
             as: "penulis"
         });
         Komik.belongsToMany(models.Genre, {
-            through: "komik_genre",
+            through: "KomikGenre",
             foreignKey: "komik_id",
             otherKey: "genre_id",
             as: "genre"

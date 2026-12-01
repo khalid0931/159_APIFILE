@@ -3,10 +3,10 @@ require('dotenv').config();
 const development = {
   username: process.env.DB_USER,
   password: process.env.DB_PASS,
-  database: process.env.DB_DATABASE,
+  database: process.env.DB_NAME || process.env.DB_DATABASE,
   host: process.env.DB_HOST,
-  port: process.env.DB_PORT,
+  port: process.env.DB_PORT ? Number(process.env.DB_PORT) : undefined,
   dialect: process.env.DB_DIALECT
-}
+};
 
-module.exports = { development }
+module.exports = { development };

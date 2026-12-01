@@ -1,25 +1,27 @@
 const multer = require("multer");
 const path = require("path");
+const fs = require("fs");
+const crypto = require("crypto");
+
+const uploadsDirectory = path.resolve(__dirname, "..", "uploads");
+fs.mkdirSync(uploadsDirectory, { recursive: true });
 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-        cb(null, "uploads/");
+        cb(null, uploadsDirectory);
     },
 
     filename: (req, file, cb) => {
-        const uniqueName = Date.now() + "-" + file.originalname;
+        const uniqueName = crypto.randomUUID() + path.extname(file.originalname).toLowerCase();
         cb(null, uniqueName);
     }
 });
 
 const fileFilter = (req, file, cb) => {
-    const allowedTypes = /jpeg|jpg|png/;
-
-    const extname = allowedTypes.test(
-        path.extname(file.originalname).toLowerCase()
-    );
-
-    const mimetype = allowedTypes.test(file.mimetype);
+    const allowedExtensions = new Set([".jpeg", ".jpg", ".png"]);
+    const allowedMimeTypes = new Set(["image/jpeg", "image/jpg", "image/png"]);
+    const extname = allowedExtensions.has(path.extname(file.originalname).toLowerCase());
+    const mimetype = allowedMimeTypes.has(file.mimetype);
 
     if (extname && mimetype) {
         cb(null, true);
