@@ -13,3 +13,28 @@ async function getAll(req, res) {
         });
     }
 }
+
+async function create(req, res) {
+    try {
+        const { nama, deskripsi } = req.body;
+
+        if (!nama) {
+            return res.status(400).json({
+                message: "Nama genre wajib diisi."
+            });
+        }
+
+        const existingGenre = await Genre.findOne({
+            where: { nama }
+        });
+
+        if (existingGenre) {
+            return res.status(409).json({
+                message: "Genre sudah ada."
+            });
+        }
+
+        const genre = await Genre.create({
+            nama,
+            deskripsi
+        });
