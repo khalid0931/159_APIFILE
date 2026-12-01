@@ -27,6 +27,6 @@ module.exports = (sequelize, DataTypes) => {
             foreignKey: "penulis_id",
             as: "komiks"
         });
-    }
+    };
     return Penulis;
-};
+}
